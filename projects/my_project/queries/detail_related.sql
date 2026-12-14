@@ -6,3 +6,11 @@
    The library version: projects/library_example/queries/detail_related.sql
    Write your SQL below this comment. */
 
+
+-- Show all play sessions belonging to the selected game
+SELECT
+    session_date AS "Session Date",
+    hours_played AS "Hours Played"
+FROM play_sessions
+WHERE game_id = :id
+ORDER BY session_date ASC;

@@ -22,3 +22,54 @@
    Write your CREATE TABLE statements below this line.
    ========================================================================== */
 
+
+-- Step 1: Create the studios table (parent table)
+CREATE TABLE studios (
+    studio_id INTEGER PRIMARY KEY,
+    studio_name TEXT NOT NULL,
+    country TEXT
+);
+
+-- Step 2: Create the games table
+CREATE TABLE games (
+    game_id INTEGER PRIMARY KEY,
+    title TEXT NOT NULL,
+    genre TEXT NOT NULL,
+    release_year INTEGER,
+    platform TEXT,
+    studio_id INTEGER NOT NULL,
+    FOREIGN KEY (studio_id) REFERENCES studios(studio_id)
+);
+
+-- Step 3: Create the play_sessions table
+CREATE TABLE play_sessions (
+    session_id INTEGER PRIMARY KEY,
+    game_id INTEGER NOT NULL,
+    hours_played REAL NOT NULL,
+    session_date TEXT NOT NULL,
+    FOREIGN KEY (game_id) REFERENCES games(game_id)
+);
+
+-- Step 4: Create a view showing game playtime statistics
+CREATE VIEW IF NOT EXISTS game_playtime_summary AS
+SELECT
+    games.game_id,
+    games.title AS game_title,
+    studios.studio_name,
+    COUNT(play_sessions.session_id) AS total_sessions,
+    COALESCE(SUM(play_sessions.hours_played), 0) AS total_hours
+FROM games
+JOIN studios
+    ON games.studio_id = studios.studio_id
+LEFT JOIN play_sessions
+    ON games.game_id = play_sessions.game_id
+GROUP BY games.game_id;
+
+-- Step 5: Prevent invalid play session hours
+CREATE TRIGGER IF NOT EXISTS validate_play_session_hours
+BEFORE INSERT ON play_sessions
+FOR EACH ROW
+WHEN NEW.hours_played <= 0
+BEGIN
+    SELECT RAISE(ABORT, 'Hours played must be greater than zero');
+END;

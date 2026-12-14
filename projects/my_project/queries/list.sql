@@ -7,3 +7,16 @@
    The library version: projects/library_example/queries/list.sql
    Write your SQL below this comment. */
 
+
+-- Display all games with their development studios
+SELECT
+    games.game_id AS id,
+    games.title AS "Game Title",
+    games.genre AS "Genre",
+    games.release_year AS "Release Year",
+    games.platform AS "Platform",
+    studios.studio_name AS "Developer"
+FROM games
+INNER JOIN studios
+    ON games.studio_id = studios.studio_id
+ORDER BY games.title ASC;

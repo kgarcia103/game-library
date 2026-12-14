@@ -10,3 +10,16 @@
    The library version: projects/library_example/queries/search.sql
    Write your SQL below this comment. */
 
+
+-- Search games by title, genre, or platform
+SELECT
+    game_id AS id,
+    title AS "Game Title",
+    genre AS "Genre",
+    release_year AS "Release Year",
+    platform AS "Platform"
+FROM games
+WHERE title LIKE '%' || :term || '%'
+   OR genre LIKE '%' || :term || '%'
+   OR platform LIKE '%' || :term || '%'
+ORDER BY title ASC;

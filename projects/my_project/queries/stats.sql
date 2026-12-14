@@ -8,3 +8,12 @@
    The library version: projects/library_example/queries/stats.sql
    Write your SQL below this comment. */
 
+
+-- Show game library statistics on the home page
+SELECT
+    (SELECT COUNT(*) FROM games) AS "Total Games",
+    (SELECT COUNT(*) FROM studios) AS "Total Studios",
+    (SELECT COUNT(*) FROM play_sessions) AS "Play Sessions",
+    (SELECT ROUND(SUM(hours_played), 1) FROM play_sessions) AS "Total Hours Played";
+
+

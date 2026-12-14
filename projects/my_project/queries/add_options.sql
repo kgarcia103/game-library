@@ -9,3 +9,10 @@
    The library version: projects/library_example/queries/add_author_options.sql
    Write your SQL below this comment. */
 
+
+-- Display available game studios in the Add Game dropdown
+SELECT
+    studio_id AS id,
+    studio_name AS label
+FROM studios
+ORDER BY studio_name ASC;
