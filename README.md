@@ -1,21 +1,23 @@
 # My Capstone Project
 
-> **Students:** fill in this top section in Part 4, Step 13 of the guide. Replace everything in this box.
+# Game Vault – My Capstone Project
 
-**Live site:** https://your-app-name.onrender.com
-**Built by:** Your Name, CIS 4720
+**Live site:** Not deployed yet  
+**Built by:** Kevin Garcia, CIS 4720
 
-One or two sentences about what your site keeps track of and who would use it.
+Game Vault is a personal video game library management application. It allows users to browse, search, and manage video games while tracking their developers, genres, platforms, release years, and play sessions.
 
-**Database design**
+## Database Design
 
-![ER diagram](erd.png)
+The database contains three related tables:
 
-| Table | What one row is |
+| Table | What one row represents |
 |---|---|
-| table_one | ... |
-| table_two | ... |
-| table_three | ... |
+| studios | One video game development studio |
+| games | One video game, including its developer and game information |
+| play_sessions | One gaming session, including its date and hours played |
+
+The database uses primary keys and foreign keys to connect studios, games, and play sessions.
 
 ---
 
