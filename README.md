@@ -2,8 +2,7 @@
 
 # Game Vault – My Capstone Project
 
-**Live site:** Not deployed yet  
-**Built by:** Kevin Garcia, CIS 4720
+Live site: https://game-library-hoem.onrender.com**Built by:** Kevin Garcia, CIS 4720
 
 Game Vault is a personal video game library management application. It allows users to browse, search, and manage video games while tracking their developers, genres, platforms, release years, and play sessions.
 
